@@ -1,3 +1,148 @@
 \chapter{Testing \texorpdfstring{$H_0 : \theta = \theta_0$}{H0} against \texorpdfstring{$\theta =
 \theta_1$}{equality}.}
+\begin{theorem*}[7.22 (J\&S)]
+Let $\theta_0 \neq \theta_1$, $a > 0$. Consider the generalized likelihood ratio test (LRT) given by
+\[
+  \phi_0 = \begin{cases}
+    1 & \text{if }p(x, \theta_1) \ge ap(x,\theta_0), \qquad  \text{\color{gray}{Reject}}\\  
+    0 & \text{Otherwise}. \qquad \qquad \qquad \;\;  \text{\color{gray}{Accept}}
+  \end{cases}
+\]
+Then
+\begin{enumerate}
+  \item $\phi_0$ is a most powerful test of size $\E_{\theta_0}[\phi_0]=\alpha$ for $H_0:\theta = \theta_0$ against
+  $H_1:\theta = \theta_1$. 
+\item $\phi_0$ the unique ($\P_{\theta_0}, \P_{\theta_1}$-a.s.) 
+\item For $\alpha \in (0,1)$, 
+  \[ 
+    \alpha = \E_{\theta_0}[\phi_0] = \beta(\theta_0, \phi_0) < \beta(\theta_1, \phi_0)
+  ,\]
+  that is $\phi_0$ is strictly unbiased.
+\end{enumerate}
+\end{theorem*}
+\begin{proof}
+\begin{description}
+\item[] 
+\item [(1)]
+\end{description}
+The size of $\phi_0$ is:
+\[ 
+  \alpha(\phi_0) = \E_{\theta_0}[\phi_0] = \alpha
+,\]
+where the first identity follows since $\Theta_0 = \{ \theta_0 \}$. 
+
+Let $\tilde{\phi}$ be a test such that $a(\tilde{\phi}) \le \alpha$. That is,
+\[ 
+  \alpha(\tilde{\phi}) =  \E_{\theta_0}[\tilde{\phi}] 
+  \le \alpha = \E_{\theta_0}[\phi_0]
+,\]
+where again we use that $\Theta_0 $ is a singleton. Equivalently,
+\[
+  \int_{\mathcal{X}}\tilde{\phi}(x) p(x,\theta_0) \mu (\text{d}x) = \E_{\theta_0}[\tilde{\phi}] \le
+  \E_{\theta_0}[\phi_0] = \int_{\mathcal{X}}\phi_0(x) p(x,\theta_0) \mu (\text{d}x)
+  .
+\]
+Since, by assumption
+\[ 
+\int \tilde{\phi}(x)  p(x,\theta_0) \mu(\text{d}x) = \alpha(\tilde{\phi}) \le \alpha
+,\]
+We can apply Neyman-Pearsons Lemma 
+\color{gray}
+with $k=1, a_1 = a, f_1(x) = p(x,\theta_0), f(x) =
+p(x,\theta_1)$ and $h(x) = \tilde{\phi}(x)$ and
+\[ 
+  c_1 = \int \phi_0(x) p(x,\theta_0) \d\mu(x) = \E_{\theta_0}[\phi_0] = \alpha
+.\]
+\color{black}
+To get
+\[ 
+  \beta(\theta_1; \tilde{\phi})
+  = \int_{\mathcal{X}} \tilde{\phi}(x) p(x,\theta_0) \mu(\text{d}x) 
+  \le \int_{\mathcal{X}} \phi_0 (x) p(x,\theta_0) \mu(\text{d}x) 
+ = \beta(\theta_1;\phi_0)
+.\]
+Showing that there does not exist a test of size $\alpha$ with more power than $\phi_0$.
+
+\begin{description}
+\item[(2)] 
+\end{description}
+To establish uniqueness, let $\phi^{'}$ be another test with the same power as $\phi_0$, and size
+$\alpha' \le \alpha$. Define:
+\begin{align*}
+A_0 &= \{ x \mid \phi_0(x) = \phi'(x) \} \\ 
+A_1 &= \{ x \mid \phi_0(x) \neq \phi'(x), p(x,\theta_1) \neq ap(x,\theta_0) \} \\ 
+A_2 &= \{ x \mid \phi_0(x) \neq \phi'(x), p(x,\theta_1) = ap(x,\theta_0) > 0\} \\ 
+A_3 &= \{ x \mid \phi_0(x) \neq \phi'(x), p(x,\theta_1) = ap(x,\theta_0) = 0\} 
+.\end{align*}
+Note that $\mathcal{X} = A_0 \cup A_1 \cup A_2 \cup A_3$. We want to show that $A_j$ for $j=1,2,3$
+are null sets, since this gives:
+\[ 
+\P_{\theta_0}(A_0) = \P_{\theta_1}(A_0) = 1 \quad  \implies  \quad \text{Uniqueness}
+.\]
+\textbf{For $A_3$}
+
+Let $x \in A_3$. Then, since $a >0$:
+\[ 
+\P_{\theta_i}(A_3) = \int_{A_3}p(x, \theta_i) \mu (\text{d}x) = 0 \quad  i =1,2
+.\]
+\textbf{For $A_1$}
+
+It is sufficient to show that $\mu(A_1) = 0$. Let $x \in A_1$, then $[\phi_0(x) - \phi'(x)]
+[p(x,\theta1) - ap(x,\theta_0)] > 0$. Indeed, 
+\begin{itemize}
+\item If $\phi_0(x)= 1$ then $\phi'(x)= 0$ and $p(x, \theta_1) > p(x,\theta_0)$, since $a >0$.
+\item and if $\phi_0(x) = 0$ then $\phi'(x) = 1$ and $p(x,\theta_1) < p(x, \theta_0)$ since $a>0$.
+\end{itemize}
+Now assume for a contradiction that $\mu(A_1) >0$, then
+\begin{align*} 
+0 
+&< \int_{A_1} [\phi_0(x) - \phi'(x)] [p(x,\theta1) - ap(x,\theta_0)] \mu (\text{d}x)
+= \int_{\mathcal{X}} [\phi_0(x) - \phi'(x)] [p(x,\theta1) - ap(x,\theta_0)] \mu (\text{d}x)\\
+&=\E_{\theta_1}[\phi_0] - \E_{\theta_1}[\phi'] - a \E_{\theta_0}[\phi_0] + a\E_{\theta_0}[\phi'] 
+=\underbrace{a(\alpha' - \alpha)}_{\le 0}
+\end{align*}
+since $\phi'$ has the same power as $\phi_0$. But $\alpha' \le \alpha$ so the above is a
+contradiction and $\mu(A_1) = 0$.
+
+
+\noindent\textbf{For $A_2$}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\qed
+\end{proof}
+
+\section{Relevant results}
+\begin{lemma*}[7.2.1 (Neyman Pearson (J\&S))]
+  Let $f, f_1,f_2,\ldots ,f_k$ be given functions from $\mathcal{X}$ into $\R$, and let $c_1,\ldots
+  ,c_k$ be given constants. Moreover, let the function $\phi_0$ be given by:
+  \[ 
+  \phi_0(x) = \begin{cases}
+  1 & \text{if }f(x) \ge \sum_{i=1}^{k} a_i f_i(x),\\
+  0 & \text{otherwise}
+  ,\end{cases}
+  \]
+  where $a_1,\ldots, a_k$ are constants with $a_i \ge 0$, and assume that
+  \[ 
+  \int \phi_0(x) f_i(x) \d \mu(x)  = c_i \quad  i = 1,\ldots ,k
+  .\]
+  Then it holds that 
+  \[ 
+  \int \phi_0(x) f(x) \d\mu(x) \ge \int h(x) f(x) \d\mu(x)
+  ,\]
+  for any function $h:\mathcal{X}\to[0,1]$ such that:
+  \[ 
+  \int h (x) f_i(x) \d\mu(x) \le c_i \quad  i =1,\ldots ,k
+  .\]
+\end{lemma*}
 

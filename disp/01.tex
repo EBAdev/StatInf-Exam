@@ -46,7 +46,7 @@
 
    Then $K_\epsilon$ is compact, as it is the intersection of the compact $\Theta$ with a closed
    set. By continuity of $\Psi(\cdot ;\theta_0)$ there exists $\theta' \in K_{\epsilon}$ such that
-   $c_\epsilon = \inf \| \Psi(\theta';\theta_0) \|$. 
+   $c_\epsilon = \inf_{\theta \in K_\epsilon} \| \Psi(\theta';\theta_0) \|$. 
 
    Since $\theta' \in K_\epsilon$ then $\theta' \neq \theta_0$, and the identification in
    \textbf{(5)} implies $\Psi(\theta';\theta_0) \neq 0$. Thus,
@@ -90,7 +90,9 @@ and consider $\epsilon > 0$.
   \[ 
   \| \what{\theta}_n(\omega) - \theta_0 \| \ge \epsilon 
   ,\]
-  holds for only finitely many $n$ by \Cref{eq:disp1-ee-pos}. 
+  holds for only finitely many $n$ by \Cref{eq:disp1-ee-pos}. Indeed, when $n$ is sufficiently large
+  we get $\| \Psi(\what{\theta}_n; \theta) \| \le c_\epsilon = \inf_{\theta \in K_\epsilon} \|
+  \Psi(\what{\theta}_n; \theta)   \| $ implying that $\what{\theta}_n \not\in K_\epsilon$.
 \end{itemize}
 In either case $\| \what{\theta}_n(\omega) -\theta_0 \|\le \epsilon$ for $n$ large enough. Since
 $\epsilon$ was arbitrary, $\what{\theta}_n(\omega) \to \theta_0$ for all $\omega\in \Omega_1$,
