@@ -1,3 +1,175 @@
 \chapter{Exponential Families: Basic properties.}
 
-Suggestion 3.4.2 in J\&S
+
+Consider $(\mathcal{X}, \mathcal{A}, \P)$, a distribution $\P_{\theta}$ is an exponential family if:
+\begin{equation} 
+  \frac{\d \P_{\theta}}{\d\nu} (x) = a(\theta) \ee^{t(x) \cdot \phi(\theta)}, \quad
+  \frac{\d\nu}{\d\mu} (x) = b(x), \quad  \P_{\theta} \ll  \mu
+  \label{eq:disp4-ef}
+,\end{equation}
+with $t,b: \mathcal{X} \to \R^{k}$, $\phi, a:\Theta \to \R^{k}$. The representation 
+s called \emph{minimal} if $ k \in \N$ is the least $k$ satisfying \Cref{eq:disp4-ef}. For $\xi \in
+\R^{k}$, the Laplace transform of $T =t(X)$ (under $\nu$) is:
+\[ 
+c(\xi) = \int_{\mathcal{X}} \ee^{\xi \cdot t(x)} \nu (\text{d}x)
+.\]
+On the image of $\phi$ we define a new probability measure:
+\[ 
+\frac{\d \P_{\xi}}{\d\nu} (x) = c(\xi)^{-1} \ee^{\xi \cdot t(x)}, \quad  \xi \in \Lambda_0 = \{
+\phi(\theta) \mid \theta \in \Theta \}
+.\]
+If $\P_{\theta}$ is identifiable, $\phi$ is one-to-one on $\Theta$ and $\P_{\phi(\theta)} =
+\P_{\xi}$. We now prove the following theorem:
+\begin{theorem*}[3.4.2]
+Let $\xi \in \Lambda = \{ \xi \in \R^{k} \mid  c(\xi) < \infty  \}$ and assume that $\xi \pm h \in
+\Lambda$. Then 
+\[ 
+  \E_{\xi}[|h \cdot t(X)|^{n}]  <\infty, \quad  \forall n \in \N
+.\]
+In particular, if $\xi \in \mathrm{int} \Lambda$, then all moments of $t(X)$ under $\P_{\xi}$
+exists.
+\end{theorem*}
+\begin{proof}
+  For $y \in \R$, consider the Taylor expansion of $\ee^{y} = \sum_{n \in \N_0} \frac{y^{n}}{n!}$.
+  Then, for $n \in \N$, we have:
+  \[ 
+    \frac{|y|^{n}}{n!} \le \ee^{y} + \ee^{-y}
+  .\]
+  Indeed, if $n$ is even the left hand side is the $n$'th term of the Taylor expansion of $\ee^{y}$,
+  and if $n$ is odd the left hand side is the $n$'th term of the Taylor expansion of $\ee^{-y}$.
+  
+  By this inequality, for $\xi \pm h\in \Lambda$ we have:
+  \begin{align*} 
+    \E_{\xi}[|h\cdot T|^{n}]
+    &=\int_{\mathcal{X}} |h\cdot t(x)|^{n} \ee^{\xi \cdot t(x)} \P_{\xi} (\text{d}x)
+    =n!\left(\int_{\mathcal{X}}  \ee^{(\xi +h)\cdot t(x)} c(\xi)^{-1}\nu (\text{d}x)
+    +\int_{\mathcal{X}} \ee^{(\xi -h)\cdot t(x)} c(\xi)^{-1}\nu (\text{d}x)\right)  \\
+    &= n!\left( \frac{c(\xi + h)}{c(\xi)} + \frac{c(\xi - h)}{c(\xi)}  \right) < \infty 
+  ,\end{align*}
+  by definition of $\P_{\xi}$. For the second part of the theorem, assume $\xi \in
+  \mathrm{int}\Lambda$. For $j =1,\ldots ,k$ choose $\delta> 0 $ small enough such that $h = \delta
+  e_j$ satisfies $\xi \pm h \in \Lambda$. The result above then states:
+  \[ 
+    \E_{\xi}[|\delta t_j(X)|^{n}] < \infty  
+    \quad \implies \quad
+    \E_{\xi}[|t_j(X)|]< \infty  \quad  \forall
+    j=1,\ldots k,  n \in \N
+  .\]
+  By Hölders inequality we then obtain:
+  \[ 
+    \E_{\xi}\left[ \left| \prod_{j=1}^{k} t_j(X)^{n_j}\right|\right] 
+    \le \prod_{j}^{k} \E_{\xi}[|t_j(X)^{n_j}|^{k}]^{\frac{1}{k} }  
+    \le \prod_{j}^{k} \E_{\xi}[|t_j(X)|^{k n_j}]^{\frac{1}{k} } < \infty 
+  ,\]
+  which completes the proof.
+\qed
+\end{proof}
+Using this theorem, we can show that the moments under $\P_{\xi}$ are determined by the Laplace
+transform:
+\begin{theorem*}[3.4.3]
+The Laplace transform $c$ is infinitely differentiable on
+$\mathrm{int}\Lambda$. Moreover, for every multi-index
+$a=(a_1,\ldots,a_k)\in\N_0^k$ and every $\xi\in\mathrm{int}\Lambda$,
+\[
+  \partial^a c(\xi)
+  =
+  c(\xi)\E_\xi[t(X)^a].
+\]
+\end{theorem*}
+\begin{proof}
+We have already shown that all moments exist. We prove the claim by
+induction on $n=|a|$, where $a=(a_1,\ldots,a_k)\in\N_0^k$.
+
+For $n=0$, the claim is trivially true:
+\[
+  c(\xi)=c(\xi)\E_\xi[1].
+\]
+
+Suppose the claim holds for all multi-indices $a\in\N_0^k$
+with $|a|=n$. We show that it also holds for $a+e_j$, where
+$e_j$ denotes the $j$th unit vector.
+
+Since $\xi\in\mathrm{int}\Lambda$, choose $\delta_0>0$ small
+enough such that $B_\xi(2\delta_0)\subseteq\Lambda.$ For $|\delta|<\delta_0$, we have
+\begin{equation}
+  |\ee^{\delta t_j}-1|
+  =
+  \left|\int_0^\delta t_j \ee^{ut_j}\,\mathrm du\right|
+\le |\delta|\; |t_j|\; \sup_{|u| \le \delta_0} \ee^{u t_j}
+  \leq
+  |\delta|\;|t_j|\;
+  \left(\ee^{\delta_0t_j}+\ee^{-\delta_0t_j}\right).
+  \label{eq:disp4-bound}
+\end{equation}
+
+By the definition of the partial derivative, we have
+\[
+  \partial^{a+e_j}c(\xi)
+  =
+  \lim_{\delta\to0}
+  \frac{\partial^a c(\xi+\delta e_j)-\partial^a c(\xi)}
+  {\delta}.
+\]
+By the induction hypothesis, we can write
+\begin{align*}
+  \frac{\partial^a c(\xi+\delta e_j)-\partial^a c(\xi)}
+  {\delta}
+  &= \frac{1}{\delta} \int_{\mathcal X} t(x)^a 
+  \left( e^{(\xi+\delta e_j)\cdot t(x)}
+    -e^{\xi\cdot t(x)}
+  \right)\nu(\mathrm dx)
+  = \int_{\mathcal X} t(x)^a e^{\xi\cdot t(x)} \frac{e^{\delta t_j(x)}-1}{\delta} \,\nu(\mathrm dx),
+\end{align*}
+where the last equality follows from
+$(\xi+\delta e_j)\cdot t(x)=\xi\cdot t(x)+\delta t_j(x)$.
+Consequently,
+\begin{equation}
+  \partial^{a+e_j}c(\xi)
+  =
+  \lim_{\delta\to0}
+  \int_{\mathcal X}
+  t(x)^a e^{\xi\cdot t(x)}
+  \frac{e^{\delta t_j(x)}-1}{\delta}
+  \,\nu(\mathrm dx).
+  \label{eq:disp4-lim-swap}
+\end{equation}
+For each $x\in\mathcal X$, we have
+\[
+  \lim_{\delta\to0}
+  \frac{\ee^{\delta t_j(x)}-1}{\delta}
+  =t_j(x).
+\]
+Furthermore, by \Cref{eq:disp4-bound}, the absolute value
+of the integrand is bounded by
+\[
+  |t(x)^a|\,|t_j(x)|
+  \left(
+  \ee^{(\xi+\delta_0e_j)\cdot t(x)}
+  +
+  \ee^{(\xi-\delta_0e_j)\cdot t(x)}
+  \right).
+\]
+This is integrable by Theorem 3.4.2 and Hölder's inequality,
+since $\xi\pm\delta_0e_j\in\mathrm{int}\Lambda$.
+Thus, by the dominated convergence we may swap the integral and limit in \Cref{eq:disp4-lim-swap} to
+get:
+\begin{align*}
+  \partial^{a+e_j}c(\xi)
+  &= \int_{\mathcal X} t(x)^a t_j(x)\ee^{\xi\cdot t(x)} \,\nu(\mathrm dx)
+  = c(\xi)\E_\xi[t(X)^{a+e_j}].
+\end{align*}
+This completes the induction.
+\qed
+\end{proof}
+
+
+\section{Relevant results}
+The multi-index notation is
+\[
+t(x)^a:=\prod_{i=1}^k t_i(x)^{a_i},
+\qquad
+\partial^a:=
+\frac{\partial^{|a|}}
+{\partial\xi_1^{a_1}\cdots\partial\xi_k^{a_k}}.
+\]
+

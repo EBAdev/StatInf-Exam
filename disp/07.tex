@@ -1,5 +1,10 @@
 \chapter{Testing \texorpdfstring{$H_0 : \theta = \theta_0$}{H0} against \texorpdfstring{$\theta =
 \theta_1$}{equality}.}
+\color{gray}
+Consider $(\mathcal{X}, \mathcal{A}, \mathcal{P})$ with a parameterized set of probability measures
+$\mathcal{P} = \{ \P_{\theta }\mid\theta \in \Theta \}$, where $\Theta \subseteq  \R^{d}$. We assume
+$\mathcal{P}$ is dominated by a $\sigma$-finite measure $\mu$ on $\mathcal{X}$.
+\color{black}
 \begin{theorem*}[7.22 (J\&S)]
 Let $\theta_0 \neq \theta_1$, $a > 0$. Consider the generalized likelihood ratio test (LRT) given by
 \[
@@ -66,7 +71,7 @@ Showing that there does not exist a test of size $\alpha$ with more power than $
 \begin{description}
 \item[(2)] 
 \end{description}
-To establish uniqueness, let $\phi^{'}$ be another test with the same power as $\phi_0$, and size
+To establish uniqueness, let $\phi'$ be another test with the same power as $\phi_0$, and size
 $\alpha' \le \alpha$. Define:
 \begin{align*}
 A_0 &= \{ x \mid \phi_0(x) = \phi'(x) \} \\ 
@@ -81,43 +86,72 @@ are null sets, since this gives:
 .\]
 \textbf{For $A_3$}
 
-Let $x \in A_3$. Then, since $a >0$:
+Let $x \in A_3$. Then, since $a >0$ and $\phi(x) = 1$:
 \[ 
 \P_{\theta_i}(A_3) = \int_{A_3}p(x, \theta_i) \mu (\text{d}x) = 0 \quad  i =1,2
 .\]
 \textbf{For $A_1$}
-
-It is sufficient to show that $\mu(A_1) = 0$. Let $x \in A_1$, then $[\phi_0(x) - \phi'(x)]
+It is sufficient to show that $\mu(A_1) = 0$, since $\P_{\theta_i} \ll  \mu$. Let $x \in A_1$, then $[\phi_0(x) - \phi'(x)]
 [p(x,\theta1) - ap(x,\theta_0)] > 0$. Indeed, 
 \begin{itemize}
-\item If $\phi_0(x)= 1$ then $\phi'(x)= 0$ and $p(x, \theta_1) > p(x,\theta_0)$, since $a >0$.
-\item and if $\phi_0(x) = 0$ then $\phi'(x) = 1$ and $p(x,\theta_1) < p(x, \theta_0)$ since $a>0$.
+\item If $\phi_0(x)= 1$ then $\phi'(x)= 0$ and $p(x, \theta_1) > ap(x,\theta_0)$,
+\item and if $\phi_0(x) = 0$ then $\phi'(x) = 1$ and $p(x,\theta_1) < ap(x, \theta_0)$.
 \end{itemize}
 Now assume for a contradiction that $\mu(A_1) >0$, then
 \begin{align*} 
 0 
-&< \int_{A_1} [\phi_0(x) - \phi'(x)] [p(x,\theta1) - ap(x,\theta_0)] \mu (\text{d}x)
+&< \int_{A_1} 
+\overset{0 \text{ on }A_0}{[\phi_0(x) - \phi'(x)]} 
+\overset{0 \text{ on }A_2, A_3}{[p(x,\theta_1) - ap(x,\theta_0)]} 
+\mu (\text{d}x)
 = \int_{\mathcal{X}} [\phi_0(x) - \phi'(x)] [p(x,\theta1) - ap(x,\theta_0)] \mu (\text{d}x)\\
 &=\E_{\theta_1}[\phi_0] - \E_{\theta_1}[\phi'] - a \E_{\theta_0}[\phi_0] + a\E_{\theta_0}[\phi'] 
-=\underbrace{a(\alpha' - \alpha)}_{\le 0}
+=\underbrace{a(\alpha' - \alpha)}_{\le 0} \quad \lightning
 \end{align*}
 since $\phi'$ has the same power as $\phi_0$. But $\alpha' \le \alpha$ so the above is a
 contradiction and $\mu(A_1) = 0$.
 
-
 \noindent\textbf{For $A_2$}
+We have:
+\begin{align*} 
+  \E_{\theta_1}[\phi_0] = \E_{\theta_1}[\phi'] 
+  &=\E_{\theta_1}[\phi'(\1_{A_0}+ \1_{A_1} + \1_{A_2} + \1_{A_3})]
+  = \E_{\theta_1}[\phi'\1_{A_0}] + \E_{\theta_1}[\phi'\1_{A_2}] \\
+  &= \E_{\theta_1}[\phi'\1_{A_0}] 
+  = \E_{\theta_1}[\phi_0\1_{A_0}]
+.\end{align*}
+Where we used that the two tests have the same power, that $A_1$ and $A_3$ are null sets, That
+$\phi'(x) = 0$  for $x \in A_2$, and that $\phi'(x) = \phi(x)$ for $x \in A_0$.
 
+Thus, $\E_{\theta_1}[\phi\1_{A_2}]= 0 $ and since $\phi(x) = 1$ for $x \in A_2$ we see that $A_2$ is
+a $\P_{\theta_1}$-null set. The definition of $A_2$ then implies that it is a $\P_{\theta_0}$-null
+set. Which establishes \textbf{(2)}.
 
-
-
-
-
-
-
-
-
-
-
+\begin{description}
+\item[(3)] 
+\end{description}
+Assume $\alpha \in (0,1)$, then 
+\[ 
+\int_{\mathcal{X}} \phi_0(x) p(x, \theta_0) \mu(\text{d}x) = \alpha > 0
+.\]
+By definition of $\phi_0$ it follows that:
+\[ 
+  \E_{\theta_1}[\phi_0]= \int_{\mathcal{X}} \phi_0(x) p(x,\theta_1) \mu(\text{d}x) 
+  \ge 
+  a \int_{\mathcal{X}}\phi_0(x) p(x,\theta_0) \mu(\text{d}x) = \alpha a
+,\]
+also
+\[
+  1-\E_{\theta_1}[\phi_0] = \E_{\theta_1}[1-\phi_0] < a \E_{\theta_0}[1-\alpha] = a(1-\alpha)
+.\]
+Hence,
+\begin{itemize}
+  \item If $a >1$ the first inequality gives $\E_{\theta_1}[\phi_0] > \E_{\theta_0}[\phi_0]$,
+  \item and if $a \in (0,1)$ the second gives $1-\E_{\theta_1}[\phi_0] > a(1-\alpha) \implies
+    \E_{\theta1}[\phi_1] > 1-a(1-\alpha) =a\alpha \ge \alpha$
+\end{itemize}
+Showing the test is strictly unbiased.
+\fxnote{Validate that the inequalities are obvious (see dispositions)}
 
 \qed
 \end{proof}
@@ -145,4 +179,22 @@ contradiction and $\mu(A_1) = 0$.
   \int h (x) f_i(x) \d\mu(x) \le c_i \quad  i =1,\ldots ,k
   .\]
 \end{lemma*}
-
+In order to test the hypothesis $H_0:\theta \in \Theta_0$ against the alternative $H_1:\theta \in
+\Theta \setminus \Theta_0$, we define the \textbf{likelihood ratio test statistic $Q$} by
+\[ 
+Q(x) = \frac{\sup_{\theta \in \Theta_0} p(x, \theta)}{\sup_{\theta \in \Theta}p(x,\theta)} 
+,\]
+where
+\[ 
+p(x,\theta) = \frac{\d \P_{\theta}}{\d\mu(x)} 
+,\]
+is the density. If $\Theta = \{ \theta_0, \theta_1 \}$ contains only two values, and $\Theta_0$ is a
+singleton, then:
+\[ 
+Q(x) = Q(x,\theta_0,\theta_1) = \frac{p(x,\theta_0)}{\max \{ p(x,\theta_0), p(x,\theta_1) \}}  =
+\frac{1}{\max \left\{ 1, \frac{p(x,\theta_{1})}{p(x,\theta_0)}  \right\}} 
+.\]
+A region of the form $Q((x) \le c$, with $c < 1$, is then given by 
+\[ 
+\{ x \mid  p(x,\theta_1) \ge c^{-1}p(x,\theta_0) \}
+.\]

@@ -56,12 +56,36 @@
 
   On $E_n$, the segment from $\theta_0$ to $\what{\theta}_n$ lies in $N_0$, so the triangle
   inequality applied inside the integral defining $\overline{K}_n$ gives  
-  \begin{equation} 
-  \| \overline{K}_n - \dot\Psi(\theta_0;\theta_0) \| \le  \sup_{\theta \in N_0} \|
+  \begin{align} 
+    \| \overline{K}_n &- \dot\Psi(\theta_0;\theta_0) \| 
+  \color{gray}
+  \le \left\|  
+  \int_{0}^{1}
+  \dot\Psi_n (\theta_0+ t(\what{\theta}_n - \theta_0)) - \dot \Psi(\theta_0;\theta_0) \d t
+  \right\|\notag\\
+  &
+  \color{gray}
+  \le 
+  \int_{0}^{1} 
+  \|
+  \dot\Psi_n (\theta_0+ t(\what{\theta}_n - \theta_0)) - \dot \Psi(\theta_0;\theta_0) 
+  \| \d t \notag\\
+  &
+  \color{gray}
+  \le 
+  \int_{0}^{1} 
+  \|
+  \dot\Psi_n (\theta_0+ t(\what{\theta}_n - \theta_0)) - \dot \Psi(\theta_0 + t(\what{\theta}_n
+  -\theta_0);\theta_0) 
+  \| + \|
+  \dot\Psi_n (\theta_0+ t(\what{\theta}_n - \theta_0)) - \dot\Psi(\theta_0;\theta_0) 
+\| \d t
+  \notag\\
+  &\le  \sup_{\theta \in N_0} \|
   \dot\Psi_n(\theta) - \dot\Psi(\theta;\theta_0) \| + \sup_{t \in [0,1]} \| \dot\Psi (\theta_0 +
   t(\what{\theta}_n - \theta_0);\theta_0) - \dot\Psi(\theta_0; \theta_0)\|
   \label{eq:disp2-triangle-ineq}
-  .\end{equation}
+  .\end{align}
   The fist term converges to 0 a.s. by \Cref{eq:disp2-ulln}. For the second term, fix $\epsilon >0$.
   By continuity of $\dot\Psi(\cdot ;\theta_0)$ at $\theta_0$:
   \[ 
