@@ -1,4 +1,205 @@
 \chapter{Testing \texorpdfstring{$H_0:\theta = \theta_0$}{h0} or \texorpdfstring{$H_0:\theta \le
 \theta_0$}{h1} against \texorpdfstring{$H_1:\theta > \theta_0$}{h1}.}
+Consider $(\mathcal{X}, \mathcal{A},\mathcal{P})$ with a parameterized set of probability measures
+$\mathcal{P} = \{ \P_{\theta} \mid  \theta \in \Theta \}$, where $\Theta \subseteq \R^{d}$. We
+assume $\mathcal{P}$ is dominated by a $\sigma$-finite measure $\mu$ on $\mathcal{X}$.
+
+\begin{definition*}[7.2.3]
+Let $t:\mathcal{X}\to \R$ be a function. Then $\mathcal{P}$ is said to have strictly increasing
+ratios in $t$ if for all $\theta_1, \theta_2 \in \Theta$, $\theta_1 < \theta_2$, there exists a
+strictly increasing function $h_{\theta_1,\theta_2}$, such that
+\[ 
+p(x, \theta_2) = h_{\theta_1,\theta_2}(t(x))p(x,\theta_1) \quad  \forall x \in \mathcal{X}
+.\]
+\end{definition*}
+{\color{gray}From the definition it follows that $\theta_2 > \theta_1 \implies P_{\theta_2} \ll
+P_{\theta_1}$, which is not generally the case.}
+\begin{theorem*}[7.2.5 (J\&S)]
+  Let $\mathcal{P}$ have strictly increasing ratios in $t$, and let $\phi$ be the test:
+  \[ 
+    \phi(x) = \begin{cases}
+      1 & \text{if }t(x) \ge c, \quad \color{gray}\text{Reject}\\
+      0 & \text{otherwise}, \quad  \color{gray}\text{Accept}
+    \end{cases}
+  \]
+  where $t(x)$ is the test statistic and $c$ is a constant. Then it holds that:
+  \begin{enumerate}
+  \item If $\theta_0 < \theta_1$ for $\theta_0, \theta_1 \in \Theta$ then $\phi$ is a (generalized)
+    likelihood ratio test for $H_0:\theta = \theta_0$ against $H_1:\theta = \theta_1$. In particular
+    $\theta$ is a most powerful test of size $\alpha = \E_{\theta_0}[\phi]$ for $H_0$ vs. $H_1$.
+
+  \item Assume there exists $\theta_0 \in \Theta$ such taht $\beta(\theta_0, \phi) \in (0,1)$ then
+    \begin{itemize}
+      \item[(A)] $\beta(\theta,\phi) > 0$ for all $\theta \in \Theta$.
+      \item [(B)] $\theta \mapsto \beta(\theta,\phi)$ is weakly increasing on $\Theta$.
+      \item [(C)] $\theta \mapsto \beta(\theta,\phi)$ is strictly increasing on $\{ \theta \in \Theta
+        : \beta(\theta, \phi) < 1\}$
+    \end{itemize}
+  \item Let $\theta_0 \in \Theta$ and assume $\alpha \in (0,1)$ then 
+    \begin{itemize}
+      \item [(A)] $\phi$ is a uniform most powerful test of size $\alpha$ for $H_0:\theta =
+        \theta_0$ against $H_1:\theta > \theta_1$. Moreover $\phi$ is strictly unbiased. (UMPSU)
+      \item [(B)] $\phi$ is a UMPSU-test of size $\alpha$ for $H_0:\theta \le \theta_0$ against
+        $H_1: \theta > \theta_0$.
+      \item [(C)] $\phi$ is unique $\P_{\theta}$-a.s. for all $\theta \ge \theta_0$ in (A) and (B)
+    \end{itemize}
+  \end{enumerate}
+\end{theorem*}
+\begin{proof}
+
+  \begin{description}
+  \item []
+  \item[(1)] 
+  \end{description}
+  Let $\theta_0 < \theta_1$ for $\theta_0, \theta_1 \in \Theta$. Then, by strictly increasing
+  ratios:
+  \[ 
+  t(x) \ge  c \iff  h_{\theta_0, \theta_1}(t(x)) \ge h_{\theta_0,\theta_1}(c) \iff
+  p(x,\theta_1) \ge a_{\theta_0,\theta_1} p(x,\theta_0)
+  .\]
+  Hence, 
+  \[
+    \phi(x) = \1_{\{ t(x) \ge c \}} = \1_{\{ p(x,\theta_1) \ge a_{\theta_0,\theta_1} p(x,\theta_0)
+    \}},
+  \]
+  and we are done if by Theorem~7.2.2.
+
+  \begin{description}
+  \item[Remark] 
+  \end{description}
+  Let $\theta_0 < \theta_1$ for $\theta_0,\theta_1 \in \Theta$. Assume that $\beta(\theta_0,\phi)
+  \in (0,1)$. Then by Theorem~7.2.2. and \textbf{(1)} we have:
+  \[ 
+  \beta(\theta_0,\phi) < \beta(\theta_1, \phi)
+  .\]
+
+  \begin{description}
+  \item[(2.A)] 
+  \end{description}
+  For $\theta > \theta_0$ the remark implies:
+  \[ 
+  0 < \beta(\theta_0, \phi) < \beta(\theta, \phi)
+  .\]
+  For $\theta < \theta_0$ we assume for contradiction that $\E_{\theta}[\phi] = \beta(\theta,\phi)=
+  0$. Strictly increasing ratios implies:
+  \[ 
+  \theta <\theta_0 \implies \P_{\theta_0} \ll  \P_{\theta}\implies 
+  (\P_{\theta} =0 \implies \P_{\theta_0}=0)
+  .\]
+  Hence,
+  \[ 
+    \E_{\theta}[\phi] =0 \implies \E_{\theta_0}[\phi] = 0\quad \contra
+  \]
+
+  \begin{description}
+  \item[(2.B)] 
+  \end{description}
+  For $\theta_1 <\theta_2$ we show that $\beta(\theta_1,\phi) \le \beta(\theta_2, \phi)$.
+  \begin{itemize}
+  \item If $\beta(\theta_1, \phi) < 1$ then $\beta(\theta_1,\phi) \in (0,1)$ and the Remark gives:
+    \[ 
+    \beta(\theta_1, \phi) < \beta(\theta_2,\phi)
+    .\]
+  \item If $\beta(\theta_1,\phi) = 1$ then $\E_{\theta_2}[\phi] = \beta(\theta_2,\phi) = 1$ by
+    strictly increasing ratios ($\P_{\theta_2} \ll  \P_{\theta_1}$)
+  \end{itemize}
+  These two cases taken together imply:
+  \[ 
+  \beta(\theta_1, \phi) \le \beta(\theta_2,\phi)
+  .\]
+
+  \begin{description}
+  \item[(2.C)] 
+  \end{description}
+  For $\theta_1 < \theta_2$ such that $\beta(\theta_1, \phi), \beta(\theta_2,\phi) < 1$ the Remark
+  gives:
+  \[ 
+  \beta(\theta_1, \phi) < \beta(\theta_2,\phi)
+  .\]
+
+  \begin{description}
+  \item[(3.A)] 
+  \end{description}
+  \begin{itemize}
+  \item Size
+  \end{itemize}
+  Since $\Theta_0 = \{ \theta_0 \}$:
+  \[ 
+  \alpha(\phi) = \beta(\theta_0, \phi) = \alpha
+  .\]
+  \begin{itemize}
+  \item UMP
+  \end{itemize}
+  By \textbf{(1)} $\phi$ is a MP-test of size $\alpha$ of $H_0:\theta = \theta_1 $ against
+  $H_1:\theta = \theta_1$ for all $\theta_1 > \theta_0$.
+  
+  Thus, by definition $\phi$ is a UMP-test of size $\alpha$ of $H_0:\theta = \theta_0$ against
+  $H_1:\theta >\theta_0$. 
+
+  \begin{itemize}
+  \item SU
+  \end{itemize}
+  By \textbf{(2)} $\beta(\theta_1, \phi)> \beta(\theta_0, \phi) = \alpha$ for all $\theta_1
+  >\theta_0$. Which is the definition of strictly unbiasedness.
+  
+
+  \begin{description}
+  \item[(3.B)] 
+  \end{description}
+  \begin{itemize}
+  \item Size
+  \end{itemize}
+  By \textbf{(2)} we have:
+  \[ 
+  \alpha(\theta) = \sup_{\theta \le \theta_0} \beta(\theta,\phi) = \beta(\theta_0, \phi) = \alpha
+  .\]
+
+  \begin{itemize}
+  \item UMP
+  \end{itemize}
+  Let $\tilde{\phi}$ be another test such that $\alpha(\tilde{\phi}) = \sup_{\theta \le
+  \theta_0}\beta(\theta,\tilde{\phi}) \le \alpha$. By \textbf{(3.A)}, $\phi$ is a UMPSU-test of size
+  $\alpha$ for $H_0:\theta = \theta_0$ against $H_1:\theta >\theta_0$. Thus, 
+  \[ 
+  \beta(\theta, \tilde{\phi}) \le \beta(\theta, \phi) \text{ for }\theta \in \Theta \setminus \{
+  \theta_0 \} 
+  \quad 
+  \implies 
+  \quad 
+  \beta(\theta, \tilde{\phi}) \le \beta(\theta, \phi) \text{ for }\theta \in \Theta \setminus \{
+  \theta \le  \theta_0 \}
+  .\]
+  So $\phi$ is also a UMPSU-test of size $\alpha$ for $H_0:\theta \le \theta_0$ against $H_1:\theta
+  > \theta_0$. 
+  
+
+  \begin{description}
+  \item[(3.C)] 
+  \end{description}
+  $\phi$ is unique $\P_{\theta}$-a.s. for $\theta \ge \theta_0$ by Lemma 7.2.6 
+  
+\qed
+\end{proof}
+
+\section{Relevant results}
+\begin{lemma*}[7.2.6]
+  Let $\phi_0$ be the unique most powerful test given by (7.2.6) for the hypothesis $\theta =
+  \theta_0$ against the alternative $\theta = \theta_1$ size $\alpha$. Let $K$ be an extension of
+  the alternative $(\theta_1 \in K)$, ans suppose that $\phi_0$ is uniformly most powerful for
+  $\theta = \theta_0$ against the extended alternative hypothesis $\theta \in K$. 
+  
+  Finally, let $\Theta_0$ be an extension of the null hypothesis ($\theta_0  \in \Theta_0$). If
+  \[ 
+    \sup_{\theta \in \Theta_0} \E_\theta [\phi_0] = \alpha
+  ,\]
+  then $\phi_0$ is the unique $(\P_{\theta}$-a.s. for all $\theta \in K\cup \{ \theta_0 \}$)
+  uniformly most powerful test for $\theta \in \Theta_0$ against $\theta \in K$ at level $\alpha$.
+
+  
+
+\end{lemma*}
+
+
+
 
  

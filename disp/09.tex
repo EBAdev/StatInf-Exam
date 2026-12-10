@@ -1,5 +1,224 @@
 \chapter{Testing \texorpdfstring{$H_0:\theta = \theta_0$}{h0} against \texorpdfstring{$H_1:\theta
-  \neq \theta_0$}{h1}.}
+\neq \theta_0$}{h1}.}
+
+\begin{theorem*}[7.2.9 (J\&S)]
+  Consider $p(x,\theta) = b(x ) \ee^{\theta t(x) - \kappa(\theta)}$ where $x \in \mathcal{X}$ and
+  $\theta \in \Theta$ open. Let $\alpha \in (0,1)$ and $\theta_0 \in \Theta$. Consider $H_0 \theta =
+  \theta_0$ against $H_1:\theta\neq \theta_0$ and define:
+  \[ 
+  \phi(x) = \begin{cases}
+  1 & \text{if }t(x) \le a_1 \text{ or }t(x) \ge a_2,  \quad \color{gray}\text{Reject}\\
+  0& \text{Otherwise},\quad  \quad  \color{gray}\text{Accept}
+  \end{cases}
+  \]
+  where $a_1 <a_2$ are chosen such that:
+  \begin{itemize}
+    \item[(A)] $\E_{\theta_{0}} [\phi] =\alpha$ 
+    \item [(B)] $\E_{\theta_0}[\phi T] = \E_{\theta_0}[\phi] \E_{\theta_0}[T]$
+  \end{itemize}
+  Then
+  \begin{enumerate}
+    \item $\phi$ is a uniformly most powerful unbiased test of size $\alpha$ for $H_0$ against $H_1$.
+    \item $\phi$ is unique $\P_\theta$-a.s. for all $\theta \in \Theta$.
+  \end{enumerate}
+\end{theorem*}
+\begin{proof}
+
+  \begin{description}
+    \item[(1)] 
+  \end{description}
+  Let $\theta \neq \theta_0$. Consider:
+  \[ 
+    \frac{p(x,\theta)}{p(x,\theta_0)}  = \ee^{(\theta - \theta_0) t(x) - \kappa(\theta) +\kappa
+    (\theta_0)}:=g_{\theta}(t(x))
+  .\]
+  Then:
+  \[ 
+    {\color{gray}
+      \frac{ \d }{\d t} g_{\theta}(t) = (\theta - \theta_0) g_{\theta}(t) 
+      \quad \implies  \quad 
+    }
+    \frac{ \d^2  }{\d t^2 } g_{\theta}(t) = (\theta - \theta_0)^2  g_{\theta}(t)  >0
+  .\]
+  So $g_{\theta}$ is strictly convex. Let $c_0(\theta) + c_1(\theta) t$ be the line through
+  $(a_1,g_{\theta}(a_1))$ and $(a_2, g_{\theta}(a_2))$ (see figure)
+  %TODO: Draw the figure
+
+  Then the graph of $g_{\theta}(t)$ is above the line if and only if $t\le a_1$ or $t \ge a_2$,
+  i.e.:
+  \begin{equation} 
+  t(x) \le a_1 \text{ or }t(x) \ge a_2 \quad  \iff \quad  
+  g_{\theta}(t(x)) \ge c_{0}(\theta) + c_1(\theta) t(x) \quad  \forall x \in \mathcal{X}
+  \label{eq:disp9-phi1-cond}
+  .\end{equation}
+  Which implies,
+  \[ 
+  \phi(x) = \1_{\{ g_{\theta}(t(x)) \ge c_0(\theta) + c_1(\theta) t(x) \}}
+  .\]
+   Since, 
+  \[ 
+    1-\phi(x) = 1 \iff  g_{\theta}(t(x)) < c_{0}(\theta) + c_1(\theta) t(x)
+  ,\]
+  we get:
+  \begin{align*} 
+    0 &\le \int_{\mathcal{X}} (1-\phi(x)) g_{\theta}(t(x)) p(x,\theta_0)\mu(\text{d}x)
+    \le \int_{\mathcal{X}}(1-\phi(x)) (c_0(\theta) + c_1(\theta)t(x)) p(x,\theta_0) \mu(\text{d}x)\\
+      &= \E_{\theta_0}[(1-\phi)(c_0(\theta) + c_1(\theta)T)] =  (1-\alpha)(c_0(\theta) +
+      c_1(\theta)\E_{\theta_0}[T])\\
+      &\quad  \implies 0 \le c_0(\theta) + c_1(\theta)\E_{\theta_0}[T] 
+  .\end{align*}
+  Where we used (B), (A) and that $\alpha \in (0,1)$.
+
+  Let $\tilde{\phi}(x)$ be another test of size $\alpha(\tilde{\phi}) \le \alpha$. Then,
+  \[ 
+    \underset{I}{[\phi(x) - \tilde{\phi}(x)] } \underset{II}{\left[
+    \frac{p(x,\theta)}{p(x,\theta_0)}    - c_0(\theta)  - c_1(\theta)t(x)\right]} \ge 0
+  .\]
+  Indeed,
+  \begin{itemize}
+  \item  If $\phi(x) = 1$ then $II \ge 0$ by \Cref{eq:disp9-phi1-cond}.
+  \item  If $\phi(x) = 0 \implies  I\le 0$ and $II \le 0$. 
+  \end{itemize}
+  Consequently,
+  \begin{align*} 
+    0 &\le \int_{\mathcal{X}}(\phi(x) - \tilde{\phi}(x)) \left( \frac{p(x,\theta)}{p(x,\theta_0)} -
+  c_0(\theta) - c_1(\theta) t(x) \right) p(x,\theta_0) \mu(\text{d}x)\\
+      &= \E_{\theta}[\phi] - \E_{\theta}[\tilde{\phi}]
+      - \E_{\theta_0}[\phi] c_0(\theta)+ \E_{\theta_0}[\tilde{\phi}]c_0(\theta)
+      - c_1(\theta)\E_{\theta_0}[\phi T] + c_1(\theta)\E_{\theta_0}[\tilde{\phi} T]\\
+      &= \E_{\theta}[\phi] - \E_{\theta}[\tilde{\phi}]
+      - c_0(\theta)(\alpha - \tilde{\alpha})
+      - c_1(\theta)\E_{\theta_0}[T](\alpha - \tilde{\alpha})\\
+      &= \E_{\theta}[\phi] - \E_{\theta}[\tilde{\phi}]
+      -\underbrace{ (\alpha - \tilde{\alpha})(c_0(\theta) + c_1(\theta)\E_{\theta_0}[T])}_{ \ge 0}
+     \le  \E_{\theta}[\phi] - \E_{\theta}[\tilde{\phi}]
+  .\end{align*}
+  Where we used both (A) and (B) and that $\tilde{\alpha}\le\alpha$. The above implies:
+  \[ 
+    \E_{\theta}[\tilde{\phi}]  = \beta(\theta,\tilde{\phi}) \le \E_{\theta}[\phi] = \beta(\theta,
+    \phi) \quad  \forall  \theta \in \Theta
+  .\]
+  Thus, $\phi$ is a UMP-test of size $\alpha$. For unbiasedness we can do the exact same
+  computations as above, but with $\tilde{\phi}=\alpha$ to get:
+  \[ 
+    \E_{\theta_0}[\phi] \le \E_{\theta}[\phi] \quad \forall \theta \in \Theta\quad  \implies \quad
+    \text{$\phi$ unbiased}
+  .\]
+  {\color{gray}
+  Indeed,
+    \begin{align*} 
+    0 &\le \int_{\mathcal{X}}(\phi(x) - \alpha)) \left( \frac{p(x,\theta)}{p(x,\theta_0)} -
+  c_0(\theta) - c_1(\theta) t(x) \right) p(x,\theta_0) \mu(\text{d}x)\\
+      &= \E_{\theta}[\phi] - \alpha
+      - \E_{\theta_0}[\phi] c_0(\theta)+ \E_{\theta_0}[\tilde{\phi}]c_0(\theta)
+      - c_1(\theta)\E_{\theta_0}[\phi T] + c_1(\theta)\E_{\theta_0}[\alpha T]\\
+      &= \E_{\theta}[\phi] - \alpha
+      - c_0(\theta)(\alpha - \alpha)
+      - c_1(\theta)\E_{\theta_0}[T](\alpha - \alpha)\\
+      &= \E_{\theta}[\phi] - \alpha
+  .\end{align*}
+  Where we used that
+  \[ 
+    [ \phi(x) - \alpha ] \left[  \frac{p(x,\theta)}{p(x,\theta_0)} - c_0(\theta) - c_1(\theta) t(x)
+    \right]\ge 0
+  .\]
+}
+Finally we show uniqueness, to do so let $\tilde{\phi}(x)$ be another UMP-test of size
+$\tilde{\alpha}(\tilde{\phi}) \le \alpha$, consider the following partition of $\mathcal{X}$:
+\begin{align*}
+A_0 &= \{ x \in \mathcal{X} \mid  \phi(x) = \tilde{\phi}(x) \} \\ 
+A_1 &=\{ x \in \mathcal{X} \mid  \phi(x) \neq \tilde{\phi}(x), \frac{p(x,\theta)}{p(x,\theta_0)}  -
+c_0(\theta) - c_1(\theta) t(x) \neq 0\} \\ 
+A_2 &=\{ x \in \mathcal{X} \mid  \phi(x) \neq \tilde{\phi}(x), \frac{p(x,\theta)}{p(x,\theta_0)}  -
+c_0(\theta) - c_1(\theta) t(x) = 0, p(x,\theta_0) >0\} \\ 
+A_3 &=\{ x \in \mathcal{X} \mid  \phi(x) \neq \tilde{\phi}(x),  p(x,\theta_0) =0\} 
+.\end{align*}
+We will show that $\P_{\theta}(A_0) =1$, note that since $\mathcal{P}$ is an exponential family:
+\[ 
+\P_{\theta}(A) = 0 \quad  \forall  \theta \in \Theta  
+\quad 
+\iff  
+\quad 
+\exists\theta \in \Theta\; : \; \P_{\theta}(A) = 0 
+.\]
+\textbf{For $A_3$:} Clearly, 
+\[ 
+\P_{\theta_0}(A_3) \int_{A_3}p(x,\theta_0) \d\mu(x) = 0
+.\]
+\textbf{For $A_1$:} We show $\mu(A_1) =0$ which implies $\P_{\theta}(A_1)$ since $\P_{\theta \ll
+}\mu$. On $A_1$, we have: 
+\[ 
+  (\phi(x) - \tilde{\phi}(x)) \left( \frac{p(x,\theta)}{p(x,\theta_0)} - c_0(\theta) -
+  c_1(\theta)t(x) \right) > 0
+.\]
+Assume for a contradiction that $\mu(A_1) > 0$ then 
+\begin{align*} 
+  0 &< \int_{A_1} (\phi(x) - \tilde{\phi}(x)) \left( \frac{p(x,\theta)}{p(x,\theta_{0})}  -
+  c_0(\theta) - c_1(\theta) t(x) \right) p(x,\theta_0) \mu(\text{d}x)\\
+    &= \int_{\mathcal{X}} (\phi(x) - \tilde{\phi}(x)) \left( \frac{p(x,\theta)}{p(x,\theta_{0})}  -
+  c_0(\theta) - c_1(\theta) t(x) \right) p(x,\theta_0) \mu(\text{d}x)\\
+    &= \E_{\theta}[\phi] - \E_{\theta}[\tilde{\phi}] - (\alpha - \tilde{\alpha})(c_0(\theta) + c_1(\theta)
+    \E_{\theta_0}[T]) \le  0 \quad  \contra
+.\end{align*}
+Where the last identity follows since the two tests have the same power and $\tilde{\alpha}\le
+\alpha$. The above is a contradiction, thus $\mu(A_1) = 0$.
+\bigskip
+
+\noindent\textbf{For $A_2$: } Since:
+\begin{align*}
+  \E_{\theta}[\phi] &= \E_{\theta}[\tilde{\phi}] 
+  = \E_{\theta}[\tilde{\phi}(\1_{A_0}+ \1_{A_1}+ \1_{A_2}+ \1_{A_3})]
+  = \E_{\theta}[\tilde{\phi}(\1_{A_0} + \1_{A_2})]\\
+                    &= \E_{\theta}[\tilde{\phi}\1_{A_0}]  = \E_{\theta}[\phi\1_{A_0}]
+.\end{align*}
+Where we used that $A_1$ and $A_3$ are null sets, that $\tilde{\phi}(x) =0 $ for $x \in A_2$ and
+that $\phi(x) = \tilde{\phi}(x) $ on $A_0$. The above implies:
+\[ 
+  \E_{\theta}[\phi(\1_{A_0} + \1_{A_2})] = \E_{\theta}[\phi\1_{A_0}] \implies
+  \E_{\theta}[\phi\1_{A_2}] = 0
+.\]
+Since $\phi(x) = 1$ on $A_2$ we see that $A_2$ is a $\P_{\theta}$-null set. Hence,
+\[ 
+\P_{\theta}(A_0) = 1 \quad  \forall  \theta \in \Theta 
+.\]
+Which implies uniqueness of $\phi$,  $\P_{\theta}$-a.s for all $\theta \in \Theta$.
+ 
 
 
-  Theorem 7.2.9 in (J\&S)
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+  
+
+  
+
+
+  
+  
+
+
+  
+
+  
+  
+
+
+
+
+
+
+  \qed
+\end{proof}
+
+

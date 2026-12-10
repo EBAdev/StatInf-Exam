@@ -1,2 +1,285 @@
 \chapter{Exponential Families: Estimation.}
-Suggestion 7.1 the course notes
+Consider a regular exponential family of oder $k$, $\mathcal{P}=\{ \P_{\xi} \mid  \xi \in \Lambda\}$
+with canonical parameter $\xi \in \Lambda \subseteq  \R^{k}$ and canonical statistic $T \in \R^{k}$.  
+\begin{theorem*}[7.1]
+  Let $t \in \R^{k}$ be fixed and define:
+  \[ 
+  \ell(\xi) = \xi \cdot t - \kappa(\xi)
+  ,\]
+  with $\kappa$ the cumulant transform of $T$.
+  Then, 
+  \begin{enumerate}
+  \item The mapping $\xi \mapsto \ell(\xi)$ is strictly concave on $\Lambda$. Consequently, if
+    $\argmax_{\xi \in \Lambda}\ell(\xi)$ exists, it is unique.
+  \item  For $\what{\xi}\in \Lambda$, we have $\what{\xi} = \argmax_{\xi \in \Lambda}\ell(\xi)$ if
+    and only if $\frac{\partial \kappa}{\partial \xi} (\what{\xi}):=\tau(\what{\xi})=t$.
+  \item The maximizer $\what{\xi}$ exists if and only if $t \in \mathrm{int} C_t$
+  \end{enumerate}
+\end{theorem*}
+\begin{proof}
+  \begin{description}
+    \item []
+  \item[(1)] 
+  \end{description}
+  The first order derivative is:
+  \begin{equation} 
+    \frac{\partial \ell}{\partial \xi} (\xi)= t-\frac{\partial \kappa}{\partial \xi} (\xi) =
+    t-\tau(\xi)
+    \label{eq:disp5-fod}
+  .\end{equation}
+  Thus, 
+  \[ 
+ \frac{\partial^2 }{\partial \xi^{*}\partial\xi}  \ell(\xi) = 
+ -\frac{\partial^2 \kappa}{\partial \xi^{*}\partial\xi} (\xi) 
+ = - \V_{\xi}[T] < \infty 
+  ,\]
+  where we have used that the second cumulant of $T=t(X)$ is the variance. This shows that the
+  mapping is strictly concave, by standard results of convex optimization, this implies a unique
+  maximizer.
+
+  \begin{description}
+  \item[(2)] 
+  \end{description}
+  Let $\what{\xi} \in \Lambda$, then $\what{\xi}$ is a maximizer if and only if it satisfies the
+  first order condition (see \Cref{eq:disp5-fod}):
+  \[ 
+  \tau(\what{\xi}) - t = 0 \iff 
+  \tau(\what{\xi}) =t 
+  .\]
+  \begin{description}
+  \item[(3) ''$\impliedby$''] 
+  \end{description}
+  Let $t \in \mathrm{int} C_t$. 
+  Assume for a contradiction that $\what{\xi} = \argmax_{\xi \in \Lambda} \ell(\xi)$ does
+  not exist. 
+  Let $(\xi_n)_{n =1}^{\infty }$ be such that $\xi_n \in \Lambda$ and $\ell(\xi_n)
+  \uparrow \sup_{\xi \in \Lambda} \ell(\xi)$, when $n \to \infty$. There are two cases for this
+  sequence:
+  \begin{itemize}
+  \item If $(\xi_n)_{n =1}^{\infty }$ is bounded, let $\xi \in \R^{k}$ and $(n_k)_{k=1}^{\infty }$ a
+    subsequence such that $\xi_{n_k} \xrightarrow[k \to \infty ]{} \xi $.
+
+    If $\xi \in \Lambda$:
+    \begin{align*} 
+      \xi_{n_k}\xrightarrow[k \to \infty ]{} \xi &\implies \ell(\xi_{n_k}) = \xi_{n_k} \cdot t -
+    \kappa(\xi_{n_k}) \xrightarrow[k \to \infty ]{} \xi \cdot t - \kappa(\xi) = \ell(\xi)\\
+    &\implies \xi = \argmax_{\tilde{\xi} \in \Lambda}\ell(\tilde{\xi}) 
+    .\end{align*}
+    Where we have used that the dot product and log function are continuous. The above implies that
+    $\xi$ is a max which is a contradiction.
+
+    If $x \in \lambda^{c}$ then by Lemma 3.4.9, the Laplace transform does not exist, i.e. $c(\xi) = \infty$:
+    \[ 
+    c(\xi_{n_k}) \xrightarrow[k\to \infty ]{} \infty 
+    \implies \kappa(\xi_{n_k}) \xrightarrow[k \to \infty ]{} \infty  
+    \implies \ell(\xi_{n_k}) = \xi_{n_k}\cdot t - \kappa(\xi_{n_k}) \xrightarrow[k\to \infty ]{} -\infty 
+    .\]
+    This is again a contradiction since we have assumed that $\ell(\xi_n)$ is increasing.
+
+  \item If $(\xi_{n})_{n =1}^{\infty }$ is unbounded, take a subsequence $\xi_{n_k} = u_{k}e_k$
+    where 
+    \[ 
+    u_k = |\xi_{n_k}|\quad  \text{and} \quad e_k = \frac{\xi_{n_k}}{|\xi_{n_k}|} 
+    .\]
+    The set of unit vectors $\{ e \in \R^{k}: |e| =1 \} = E$ is compact. Take $e \in E$ such that
+    $e_{k} \xrightarrow[k\to \infty ]{}  e$. We can assume WLOG that $u_{k}\xrightarrow[k\to \infty
+    ]{} \infty $, and in this case it follows that
+    \begin{align*} 
+    \liminf_{k \to \infty} \ee^{-\ell(\xi_{n_k})} 
+    &= \liminf_{k \to \infty} \ee^{\kappa(\xi_{n_k}) - \xi_{n_k}\cdot t}  
+    = \liminf_{k \to \infty} \ee^{- \xi_{n_k}\cdot t}  c(\xi_{n_k})
+    = \liminf_{k \to \infty} \ee^{- \xi_{n_k}\cdot t} \int_{\mathcal{X}} \ee^{\xi_{n_k}\cdot
+    t(x)}\nu (\text{d}x)\\
+    &= \liminf_{k \to \infty} \int_{\mathcal{X}} \ee^{\xi_{n_k }\cdot (t(x) - t)}\nu (\text{d}x)
+    \ge \int_{\mathcal{X}} \liminf_{k \to \infty}   \ee^{u_{k} e_k\cdot (t(x) - t)}\nu (\text{d}x)\\
+    &\ge \int_{\{ x: e(t(x) - t) > 0 \}} \infty \nu (\text{d}x) = \infty \quad \lightning
+    ,\end{align*}
+    where we used that $\nu(\{ x : e(t(x) - t)> 0 \}) > 0$, indeed for $x \in A$:
+    \[ 
+      u_{k}e_{k} (t(x) - t)  \to  \infty  \quad  \text{as }k \to \infty 
+    .\]
+    This gives a contradiction since again $\ell(\xi_n)$ is increasing.
+  \end{itemize}
+  
+
+
+  
+
+  
+  \begin{description}
+  \item[(3) ''$\implies$''] 
+  \end{description}
+  Assume $t \not\in \mathrm{int} C_t$, then there exists a unit vector $e \in \R^{k}$ such that:
+  \[ 
+  \nu(\{ x: e(t(x) - t) > 0 \}) = 0 \implies 
+  \nu(\{ x: e(t(x) - t) <   0 \}) > 0 
+  .\]
+  To see this, assume that $ \nu(\{ x: e(t(x) - t) <  0 \}) = 0$, then 
+  \[ 
+  e(t(x)  -t) = 0 \quad \text{for $\nu$-a.a x } \iff  e\cdot t(x) - e\cdot t = 0
+  ,\]
+  but this is a contradiction since it follows from minimality $t$ is affinelyd independent, i.e.
+  that $c\cdot t(x) - c_0 = 0$ for all $x$ only if $c = 0$.
+
+  Let $\xi_0 \in \Lambda$ and choose $\lambda >0$ such taht $\lambda_0 + \lambda e \in \Lambda$.
+  This is possible since $\lambda_0 \in \Lambda$ and $\Lambda$ is open as the exponential family is
+  regular. Then we have:
+  \begin{align*} 
+  \ee^{-\ell(\xi_0 + \lambda e)} 
+  &=\ee^{-(\xi_0 + \lambda e)t + \kappa(\xi_0 + \lambda e)} 
+  = \int_{\mathcal{X}}\ee^{-(\xi_0 + \lambda e)t + (\xi_0 + \lambda e) t(x)}\nu (\text{d}x) \\ 
+ &= \int_{\mathcal{X}}\ee^{\lambda e(t(x) - t)} \ee^{\xi_0(t(x) - t)}\nu (\text{d}x) 
+ <  \int_{\mathcal{X}} \ee^{0}\ee^{\xi_0(t(x) - t)}\nu (\text{d}x) < \ldots  < \ee^{-\ell(\xi_0)}
+  .\end{align*}
+  Thus,
+  \[ 
+  -\ell(\xi_0 + \lambda e) < -\ell(\xi_0) \implies \ell(\xi_0) < \ell(\xi_0 + \lambda e)\implies
+  \xi_0 \text{ is not a maximizer}
+  .\]
+  
+
+\qed
+\end{proof}
+
+\begin{proof}
+  \begin{description}
+    \item[(3) ($\impliedby$)]
+  \end{description}
+  Suppose that $t\in\operatorname{int}C_t$. We show existence of a maximizer, i.e. $\ell$ attains
+  its supremum on $\Lambda$.
+
+  Let $(\xi_n)_{n \in \N}\subseteq\Lambda$ be a maximizing sequence, i.e. 
+  \[
+    \ell(\xi_n)\xrightarrow[n \to \infty ]{} 
+    \sup_{\xi\in\Lambda}\ell(\xi).
+  \]
+  We show that $(\xi_n)_{n \in \N}$ must be bounded and $\xi \in \Lambda$.
+  \begin{itemize}
+  \item 
+  Suppose first that $(\xi_n)$ is bounded. Then it has a convergent
+  subsequence, say $\xi_{n_j}\to\xi\in\mathbb R^k$. If
+  $\xi\in\Lambda$, continuity of $\ell$ gives
+  \[
+    \ell(\xi)
+    =\lim_{j\to\infty}\ell(\xi_{n_j})
+    =\sup_{\eta\in\Lambda}\ell(\eta),
+  \]
+  and hence $\xi$ is a maximizer.
+
+  If instead $\xi\notin\Lambda$ Fatou's Lemma, gives \color{gray}{(see Lemma 3.4.9)}:
+  \color{black}
+  \[
+    c(\eta)
+    =\int_{\mathcal X}\liminf_{j \to \infty}  e^{\xi_{n_j}\cdot t(x)}\nu(\text{d}x) 
+    \leq\liminf_{j\to\infty}c(\xi_{n_j}).
+  \]
+  Thus,
+  \[ 
+  \kappa(\xi_{n_j}) 
+  \xrightarrow[j \to \infty ]{} \infty
+  \implies 
+  \ell(\xi_{n_j})=\xi_{n_j} \cdot t - \kappa(\xi_{n_j}) 
+  \xrightarrow[j \to \infty ]{} - \infty 
+  ,\]
+  which is a contradiction to the maximizing property.
+
+  \item
+  Now suppose that $(\xi_n)_{n \in \N}$ is unbounded, and consider a subsequence:
+  \[
+    \xi_{n_j}=u_j e_j,
+    \qquad
+    u_j=|\xi_{n_j}|\longrightarrow\infty,
+    \qquad
+    |e_j|=1.
+  \]
+  Since the unit sphere is compact, we may assume that $e_j\to e$ for some unit vector $e\in\mathbb
+  R^k$.
+
+  Since $t\in\operatorname{int}C_t$, the definition of the closed
+  convex support implies that
+  \[
+    \nu\bigl(\{x:e\cdot(t(x)-t)>0\}\bigr)>0.
+  \]
+  Indeed, otherwise the support of $t(X)$ would be contained in the closed half-space
+  $\{y:e\cdot(y-t)\leq0\}$, contradicting the fact that $t$ is an interior point of $C_T$.
+
+  Observe that
+  \begin{align*}
+    e^{-\ell(\xi_{n_j})}
+    &=e^{\kappa(\xi_{n_j})-\xi_{n_j}\cdot t}\\
+    &=\int_{\mathcal X}
+      e^{\xi_{n_j}\cdot(T(x)-t)}\,\nu(dx).
+  \end{align*}
+  By Fatou's lemma,
+  \begin{align*}
+    \liminf_{j\to\infty}e^{-\ell(\xi_{n_j})}
+    &\geq
+    \int_{\mathcal X}
+    \liminf_{j\to\infty}
+    e^{u_j e_j\cdot(T(x)-t)}\,\nu(dx)\\
+    &=\infty,
+  \end{align*}
+  where the last equality follows because
+  $e_j\cdot(T(x)-t)\to e\cdot(T(x)-t)>0$
+  on a set of positive $\nu$-measure. Consequently,
+  \[
+    \ell(\xi_{n_j})\longrightarrow-\infty,
+  \]
+  again contradicting the maximizing property.
+
+  \end{itemize}
+
+  We conclude that every maximizing sequence is bounded. The
+  preceding argument therefore establishes the existence of a
+  maximizer.
+
+  \medskip
+  \textit{($\implies$)}
+
+  Suppose that $t\notin\operatorname{int}C_T$. By the supporting
+  hyperplane theorem, there exists a unit vector
+  $e\in\mathbb R^k$ such that
+  \[
+    e\cdot(y-t)\leq0
+    \qquad\text{for all }y\in C_T.
+  \]
+  In particular,
+  \[
+    e\cdot(T(x)-t)\leq0
+    \qquad \nu\text{-almost everywhere}.
+  \]
+  Moreover, minimality of the exponential family implies that
+  \[
+    \nu\bigl(\{x:e\cdot(T(x)-t)<0\}\bigr)>0.
+  \]
+  Otherwise, $e\cdot T(x)=e\cdot t$ almost everywhere, which
+  contradicts the affine independence of the components of the
+  canonical statistic.
+
+  Now fix any $\xi_0\in\Lambda$. Since $\Lambda$ is open, there
+  exists $\lambda>0$ sufficiently small such that
+  $\xi_0+\lambda e\in\Lambda$. We then have
+  \begin{align*}
+    e^{-\ell(\xi_0+\lambda e)}
+    &=\int_{\mathcal X}
+      e^{(\xi_0+\lambda e)\cdot(T(x)-t)}\,\nu(dx)\\
+    &=\int_{\mathcal X}
+      e^{\xi_0\cdot(T(x)-t)}
+      e^{\lambda e\cdot(T(x)-t)}\,\nu(dx)\\
+    &<
+      \int_{\mathcal X}
+      e^{\xi_0\cdot(T(x)-t)}\,\nu(dx)\\
+    &=e^{-\ell(\xi_0)}.
+  \end{align*}
+  The strict inequality follows because
+  $e\cdot(T(x)-t)\leq0$ almost everywhere and is strictly negative
+  on a set of positive $\nu$-measure.
+
+  Thus,
+  \[
+    \ell(\xi_0+\lambda e)>\ell(\xi_0).
+  \]
+  Since $\xi_0\in\Lambda$ was arbitrary, no point in $\Lambda$
+  can maximize $\ell$. Hence a maximizer cannot exist unless
+  $t\in\operatorname{int}C_T$.
+\end{proof}

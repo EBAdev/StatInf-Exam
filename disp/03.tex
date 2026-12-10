@@ -1,3 +1,334 @@
 \chapter{Asymptotic distribution of the likelihood-ratio test statistic.}
+Consider a model $\mathcal{P} = \{ \P_{\theta}  : \theta \in \Theta\} $  with $\Theta \subseteq
+\R^{p}$ dominated by a $\sigma$-finite measure $\mu$ on $(\mathcal{Z}, \mathcal{A})$ and densities
+$f(\cdot ,\theta)$. Define, for i.i.d. data $Z, Z_1,\ldots, Z_n \sim  \P_{\theta_0}$:
+\[ 
+\ell(Z;\theta) = \log f(Z;\theta), \quad \ell_n (\theta)  \sum_{i=1}^{n} \ell(Z_i;\theta)
+.\]
+Fix $1 \le q \le p$ and split the parameter space into two blocks:
+\[ 
+\theta = \begin{pmatrix}
+\theta_1\\
+  \theta_2
+\end{pmatrix}, 
+\quad \theta_1 \in \R^{q}, \quad  \theta_2 \in \R^{p-q}
+.\]
+Abrriviate the Fisher information matrix:
+\[ 
+I_0 = I(\theta_0) , \quad  I_0 = \begin{pmatrix}
+I_{0,11} & I_{0,12} \\
+ I_{0,21}&  I_{0,22}
+\end{pmatrix}
+\quad \color{gray}\theta_0 \in \R^{q}
+.\]
+For $\theta_1^{0} \in \R^{q}$, consider the hypothesis 
+\[ 
+H_0: \theta_{0,1} = \theta_1^{0}, \quad  \Theta_0 = \{ \theta \in \Theta: \theta_1 = \theta_1^{0} \}
+.\]
+Which we test using the Likelihood ratio test:
+\[ 
+\mathcal{Q}_n 
+= \frac{\sup_{\theta \in \Theta_0} L_n(\theta)}{\sup_{\theta \in \Theta} L_n(\theta)} 
+= \frac{L_n(\tilde{\theta}_n)}{L_n(\what{\theta}_n)}, \quad  
+LR_n = -2 \log \mathcal{Q}_n = 2(\ell_n(\tilde{\theta}_n) - \ell_n(\what{\theta}_n))
+.\]
+\begin{theorem*}[1 (on note)]
+  Assume the conditions of Theorem 2.17. Then, under $H_0$,
+  \[ 
+  LR_n \xrightarrow[n \to \infty]{d} \chi^2 (q)
+  .\]
+  More precisely,
+  \begin{equation} 
+  LR_n = n(\what{\theta}_{n,1} - \theta_1^{0})^{\top } (I_0^{11})^{-1}(\what{\theta}_{n,1} -
+  \theta_1^{0}) + o_{\P}(1)
+  \label{eq:disp3-target-expansion}
+  .\end{equation}
+\end{theorem*}
+\begin{proof}
+  By Theorem 2.17 and since $I_0$ has second-moment, it is symmetric, nonsingular and positive
+  definite. Hence so are $I_0^{-1}$ and $I_0^{11}$.
 
-Use the note uploaded to BS
+  Let $N$ denote be the open set such that the $\ell$ is twice differentiable 
+  almost surely (1) in Theorem 2.17.  Let $N_0 \subseteq  N$ be the compact set containing a
+  neighborhood of $\theta_0$ and a non-negative almost sure $L_1$-envelope of the likelihood
+  function.
+
+  \begin{description}
+  \item[Step 1: the two estimators] 
+  \end{description}
+  Define:
+  \[ 
+  \Delta_n  = \frac{1}{\sqrt{n}} \sum_{i=1}^{n} \dot\ell(Z_i; \theta_0), \quad  u_n =
+  \sqrt{n}(\what{\theta} - \theta_0), \quad v_n = \sqrt{n}(\tilde{\theta}_n - \theta_0)
+  ,\]
+  partitioned as $\Delta_n = (\Delta_{n,1}^{\top }, \Delta_{n,2}^{\top })^{\top }$.  Theorem 2.17
+  applies to $\what{\theta}_n$ and gives:
+  \begin{equation} 
+    \what{\theta}_n \xrightarrow[n \to \infty ]{a.s.} \theta_0, \quad  u_n = I_0\Delta_n + o_{\P}(1)
+    \quad u_n \xrightarrow[n \to \infty ]{d} N_p(0, I_0^{-1})
+    \label{eq:disp3-full-est-conv}
+  .\end{equation}
+  $p=q \implies \Theta_0 = \{ \theta_0 \} \implies  \tilde{\theta}_n = \theta_0$ and $v_n =0$. If $q
+  < p$, then Theorem 2.17 also applies to $\tilde{\theta}_n$.
+
+  The second block $\tilde{\theta}_{n,2}$ of $\tilde{\theta}_n$ is a measurable exact MLE in the
+  submodel where $\theta_1$ is fixed at $\theta_1^{0}$, with parameter $\theta_2$ ranging over the
+  compact set $\{ \theta_2: ((\theta_1^{0})^{\top}, \theta_2^{\top })^{\top } \in \Theta \}$ and
+  with true value $\theta_0,2$.
+  {\color{gray} Compact since $\Theta$ compact, and preimage of coordinate projection $\pi$ is
+    continuous: 
+    \[ 
+    \{ \theta_2: ((\theta_1^{0})^{\top}, \theta_2^{\top })^{\top } \in \Theta \}
+    = \Theta \cap \pi^{-1}(\{ \theta_1^{0} \})
+    .\]
+  }
+  Its score is the second block of $\dot \ell$ and its Hessian the lower right block of $\ddot\ell$.
+  The conditions of Theorem 2.17 are inherited by the submodel, those of Therorem 2.13 and the local
+  conditions in Theorem 2.13 restrict to $\theta_1 = \theta_1^{0}$ with $N$ and $N_0$ replaced by
+  their sections at $\theta_1^{0}$, the information identity becoming its lower right block. The
+  Fisher information of the submodel, minus its expected Hessian at $\theta_0$, is thus the lower
+  right block $I_{0,22}$ of $I_0$, which is positive definite since $I_0$ is.
+
+  The first block of $\tilde{\theta}_n$ is $\theta_1^{0}$, so $v_{n,1}=0$ and Theorem 2.17 therefore
+  gives $\tilde{\theta}_n \xrightarrow[n \to \infty ]{a.s.} \theta_0$ together with
+  \begin{equation} 
+  v_{n,2} = I_{0,22}^{-1}\Delta_{n,2}+ o_{\P}(1), \quad v_{n,2} \xrightarrow[n \to \infty ]{d}
+  N_{p-q}(0,I_{0, 22}^{-1})
+  \label{eq:disp3-restrict-est-conv}
+  .\end{equation}
+  In both cases $u_n  = O_{\P}(1)$ and $v_n = O_{\P}(1)$.
+
+  Finally, we localize. By (1) and (2) of Theorem 2.17 there is an even $\Omega_1$ with
+  $\P(\Omega_1)= 1$ on which, for every $i \ge 1$, the map $\theta \mapsto \ell(Z_i;\theta)$ is
+  twice continuously differentiable on $N$ with $\ddot \ell(Z_i; \cdot )$. 
+  Since $N_0$ contains a neighborhood of $\theta_0$, choose $\eta >0$ with $B_{\eta} = \{ \theta :
+\| \theta -\theta_0 \| \le \eta \}\subseteq N_0 $. Then by the two consistency statements, 
+\[ 
+\what{\theta}_n, \tilde{\theta}_n \xrightarrow[n \to \infty ]{a.s.} \theta_0
+.\]
+
+
+The events:
+\[ 
+E_n = \Omega_1 \cap  \{ \| \what{\theta}_n - \theta_0 \| < \eta \} \cap  \{ \| \tilde{\theta}_n
+-\theta_0\|  < \eta\}
+,\]
+satisfy $\P(E_n) \to  1$. On $E_n$ the line segment from $\what{\theta}_n$ to $\tilde{\theta}_n$
+lies in the convex ball $B_{\eta} \subseteq  N_0 \subseteq N$, and $\what{\theta}_n$ is an interior
+maximizer of the differentiable $\ell_n$, so that
+\begin{equation}
+  \dot \ell_n (\what{\theta}_n)=0\quad  \text{on } E_n 
+  \label{eq:disp3-score-eq}
+\end{equation}
+
+\begin{description}
+\item[Step 2: the avaraged Hessian] 
+\end{description}
+For $\theta \in N_0$ write, $J_n(\theta) = -\ddot\ell_n(\theta)$ and $\overline{J}_n(\theta) =
+\frac{1}{n} J_n(\theta)$, and put $J(\theta;\theta_0) = -\E[\ddot\ell(Z;\theta)]$.
+Conditions (2) and (3) of Theorem~2.17 are the hypothesis of the Uniform Law of Large numbers (ULLN)
+for $\ddot\ell$ on the compact set $N_0$, so 
+\[ 
+\sup_{\theta \in N_0}\| \overline{J}_n(\theta) - J(\theta;\theta_0)\| 
+\xrightarrow[n \to \infty ]{a.s.} 0
+,\]
+and by dominated convergence $J(\cdot ;\theta_0)$ is continuous on $N_0$, with $J(\theta_0;\theta_0)
+= I_0$ by the information identity.
+
+Let $\theta_{n,t} = \what{\theta}_n + t(\tilde{\theta}_n - \what{\theta}_n),$ $t\in [0,1]$, and set
+$\overline{J}_n(\theta_{n,t}) = 0$ outside $E_n$. 
+
+On $E_n$ these points lie in $N_0$ and within $\delta_n = \max(\| \what{\theta}_n - \theta_0 \|, \|
+\tilde{\theta}_n - \theta_0 \|)$ of $\theta_0$, so by the triangle inequality
+\[ 
+  \sup_{t \in [0,1]} \| \overline{J}_n(\theta_{n,t}) - I_0 \|\le \sup_{\theta \in N_0} \|
+  \overline{J}_n(\theta) - J(\theta;\theta_0) \| + \sup_{\| \theta - \theta_0 \|\le \delta_n}
+  \| J(\theta;\theta_0) -I_0 \| \quad \text{On }E_n
+.\]
+Both terms tend to zero almost surely, the second by continuity of $J(\cdot ;\theta_0)$ at
+$\theta_0$, since $\delta_n \xrightarrow[ n \to \infty ]{a.s.} 0$ by the strong consistency in Step
+1. Since $\P(E_n) \to 1$, it follows that 
+\begin{equation} 
+  \sup_{t \in [0,1]} \| \overline{J}_n(\theta_{n,t}) - I_0 \| = o_{\P}(1) 
+  \label{eq:disp3-uniform-bound}
+.\end{equation}
+
+\begin{description}
+\item[Step 3: The statistic as a quadratic form] 
+\end{description}
+On $E_n$, the score vanishes at $\what{\theta}_n$ by the score equation
+(\Cref{eq:disp3-score-eq}), i.e.,
+\[
+\dot{\ell}_n(\what{\theta}_n)=0.
+\]
+Consider the function $g_n:[0,1]\to\R$ defined by
+\[
+g_n(t)=\ell_n(\theta_{n,t}),
+\qquad
+\theta_{n,t}=\what{\theta}_n+t(\tilde{\theta}_n-\what{\theta}_n).
+\]
+Since the line segment lies in $N_0$ on $E_n$, the function $g_n$ is twice continuously
+differentiable. By the chain rule,
+\[
+\begin{aligned}
+g_n'(t)
+&=(\tilde{\theta}_n-\what{\theta}_n)^\top
+\dot{\ell}_n(\theta_{n,t}),\\
+g_n''(t)
+&=(\tilde{\theta}_n-\what{\theta}_n)^\top
+\ddot{\ell}_n(\theta_{n,t})
+(\tilde{\theta}_n-\what{\theta}_n).
+\end{aligned}
+\]
+In particular, $g_n'(0)=0$ by the score equation. Applying the fundamental theorem of calculus
+twice, we obtain
+\begin{align*}
+g_n(1)-g_n(0)
+&=\int_0^1 g_n'(t)\,\mathrm{d}t=\int_0^1\left(g_n'(0)+\int_0^t g_n''(s)\,\mathrm{d}s\right)\mathrm{d}t=\int_0^1\int_0^t g_n''(s)\,\mathrm{d}s\,\mathrm{d}t\\
+&=\int_0^1(1-s)g_n''(s)\,\mathrm{d}s,
+\end{align*}
+where the last equality follows from changing the order of integration. Substituting the expressions
+for $g_n$ and $g_n''$, and renaming the integration variable, gives
+\[
+\ell_n(\tilde{\theta}_n)
+=
+\ell_n(\what{\theta}_n)
++
+\int_0^1(1-t)
+(\tilde{\theta}_n-\what{\theta}_n)^\top
+\ddot{\ell}_n(\theta_{n,t})
+(\tilde{\theta}_n-\what{\theta}_n)
+\,\mathrm{d}t.
+\]
+Since $\ddot\ell_n= -n \overline{J}_n$ and $\sqrt{n}(\what{\theta}_n - \tilde{\theta}_n) = u_n -
+v_n$:
+\begin{align*} 
+  LR_n &= -2(\ell_n(\what{\theta}_n) - \ell_{n}(\tilde{\theta}_n)) 
+= -2\int_0^1(1-t) (\tilde{\theta}_n-\what{\theta}_n)^\top \ddot{\ell}_n(\theta_{n,t})
+(\tilde{\theta}_n-\what{\theta}_n) \,\mathrm{d}t\\
+&
+= 2\int_0^1(1-t) (\tilde{\theta}_n-\what{\theta}_n)^\top \overline{J}_n(\theta_{n,t})
+(\tilde{\theta}_n-\what{\theta}_n) \,\mathrm{d}t
+= 2\int_0^1(1-t) (u_n - v_n)^\top \overline{J}_n(\theta_{n,t})
+(u_n - v_n) \,\mathrm{d}t\\
+&= (u_n - v_n)^{\top }R_n (u_n - v_n), \quad  R_n = 2 \int_{0}^{1} (1-t)
+\overline{J}_n(\theta_{n,t}) \d t
+.\end{align*}
+Since $2 \int_{0}^{1} (1-t)\d t =1 $ we can write:
+\[ 
+R_n - I_0 = 2 \int_{0}^{1} (1-t) \overline{J}_n(\theta_{n,t}) \d t - 2 \int_{0}^{1} (1-t) I_0 \d t
+= 2 \int_{0}^{1} (1-t) (\overline{J}_n(\theta_{n,t}) - I_0) \d t
+.\]
+Thus, applying the triangle inequality for integrals
+\[ 
+  \| R_n - I_0 \| 
+  = \left\|  2 \int_{0}^{1} (1-t) (\overline{J}_n(\theta_{n,t}) - I_0) \d t\right\|
+\le  2 \int_{0}^{1} (1-t) \|\overline{J}_n(\theta_{n,t}) - I_0\| \d t
+\le  2 \sup_{t\in [0,1]}) \|\overline{J}_n(\theta_{n,t}) - I_0\| 
+.\]
+Therefore,
+\[ 
+  \| R_n - I_0 \| \le \sup_{t \in [0,1]} \| \overline{J}_{n}(\theta_{n,t}) - I_0 \| \xrightarrow[n
+  \to \infty ]{\P} 0
+.\]
+Since $u_n = O_\P(1) = v_n$ and $\P(E_n) \to 1$:
+\begin{equation} 
+LR_n = (u_n - v_n)^{\top }I_0 (u_n - v_n) + o_{\P}(1)
+\label{eq:disp3-LR-step3}
+.\end{equation}
+
+\begin{description}
+\item[Step 4: the Wald representation] 
+\end{description}
+If $q = p$, then $v_n = 0$ and $I_0 = (I_0^{11})^{-1}$, \Cref{eq:disp3-LR-step3} reads 
+\[ 
+LR_n = u_n^{\top }(I_0^{11})^{-1}u_n + o_{\P}(1) 
+,\]
+which is the expansion in \Cref{eq:disp3-target-expansion}. Let $q < p$. Multiplying
+\Cref{eq:disp3-full-est-conv,eq:disp3-restrict-est-conv} by $I_0$ and $I_{0,22}$ respectively, and
+taking the second block of the first, gives:
+\begin{align} 
+I_{0,21}u_{n,1} + I_{0,22}(u_{n,2} - v_{n,2}) &=  o_{\P}(1) \notag \\
+u_{n,2} - v_{n,2}&=  -I_{0, 22}^{-1} I_{0,21} u_{n,1} + o_{\P}(1) \label{eq:disp3-u-less-v}
+.\end{align}
+Since, $v_{n,1}=0$, the first block of $u_n  -v_n $ is $u_{n,1}$. Hence, by \Cref{eq:disp3-u-less-v}
+and the block inversion formula $I_{0,11} - I_{0,12}I_{0,22}^{-1}I_{0,21} = (I_{0}^{11})^{-1}$, 
+\begin{align}
+I_0 (u_n-  v_n) &= \begin{pmatrix}
+I_{0,11}u_{n,1} + I_{0,12}(u_{n,2} - v_{n,2}) \\
+I_{0,21}u_{n,1} + I_{0,22}(u_{n,2} - v_{n,2})
+\end{pmatrix} 
+=
+\begin{pmatrix}
+  (I_{0,11} - I_{0,12}I_{0,22}^{-1} I_{0,21})u_{n,1}\\
+0
+\end{pmatrix} + o_{\P}(1)
+\notag\\
+&= \begin{pmatrix}
+  (I_0^{11})^{-1}u_{n,1}\\
+0
+\end{pmatrix}
++ o_{\P}(1) 
+\label{eq:disp3-fisher-order}
+.\end{align}
+Since $u_n - v_n = O_{\P}(1)$, inserting \Cref{eq:disp3-fisher-order} in \Cref{eq:disp3-LR-step3}
+the gives:
+\begin{align*} 
+LR_{n} &= (u_n - v_n )^{\top }I_0 (u_n - v_n) + o_{\P}(1)
+ =\begin{pmatrix}
+ u_{n,1}\\
+ u_{n,2} - v_{n,2}
+ \end{pmatrix}^{\top}
+ \begin{pmatrix}
+   (I_0^{11})^{-1}u_{n,1}\\
+ 0
+ \end{pmatrix}
+ + o_{\P}(1) = u_{n,1}^{\top }(I_{0}^{11})^{-1}u_{n,1} + o_{\P}(1)
+,\end{align*}
+which is the expansion in \Cref{eq:disp3-target-expansion}, since $u_{n,1} =
+\sqrt{n}(\what{\theta}_{n,1} - \theta_1^{0})$
+
+\begin{description}
+\item[Step 5: the Chi-square limit] 
+\end{description}
+By the asymptotic normality in \Cref{eq:disp3-full-est-conv}, $u_{n,1} \xrightarrow[n \to \infty
+]{d} N_q(0, I_{0}^{11})$. Hence, by the expansion \Cref{eq:disp3-target-expansion}, the continous
+mapping theoren and Slutsky's theorem,
+\[ 
+  LR_{n} \xrightarrow[n \to \infty ]{d} X^{\top }(I_0^{11})^{-1}X, \quad  X \sim  N_q(0,I_0^{11})
+.\]
+Since, $(I_0^{11})^{-\frac{1}{2}} X \sim  N_q(0, I_q)$, this limit has the $\chi^2 (q)$ distribution
+completing the proof.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+
+
+  
+  
+
+  
+  
+
+\qed
+\end{proof}
+
+
