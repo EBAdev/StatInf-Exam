@@ -118,3 +118,48 @@ evaluated.
   .\]
 \end{proposition*}
 
+\section{Example}
+Let $X_1,\ldots,X_n \overset{ i i d}{\sim } N(\mu,\sigma^2 )$ where $\mu\in \R$ unknown and
+$\sigma^2 > 0$ known. We want to estimate $\mu$. 
+For $\mu \in \R$, we have:
+\[ 
+f_n(z;\mu) = (2\pi\sigma^2)^{-\frac{n}{2} } \ee^{-\frac{1}{2\sigma^2 } \sum_{i=1}^{n} (X_i - \mu)^2 }
+,\]
+Thus,
+\[ 
+\ell_n(\mu)= -\frac{n}{2} \log(2\pi\sigma^2) - \frac{1}{2\sigma^2 } \sum_{i=1}^{n} (X_i - \mu)^2 
+.\]
+With score:
+\[ 
+\frac{\partial \ell_n}{\partial \mu} (\mu) = -\frac{1}{2\sigma^2 }\sum_{i=1}^{n} 2\mu - X_i = 
+=  \frac{1}{\sigma^2 } \sum_{i=1}^{n} (X_i -\mu)
+.\]
+Hence, the Fisher information is:
+\[ 
+  I_{n}(\mu) = \E_{\mu}\left[\left( \frac{\partial }{\partial \mu} \ell_n(\mu) \right)^2 \right] 
+  = \frac{1}{\sigma^4} \E_{\mu}\left[ \left(\sum_{i=1}^{n} (X_i - \mu)\right)^2 \right]
+  = \frac{1}{\sigma^4} \V_{\mu}\left[ \sum_{i=1}^{n} (X_i) \right]
+  = \frac{1}{\sigma^4} n\sigma^2 =  \frac{n}{\sigma^2} 
+.\]
+For any unbiased estimator $T_n$ of $\mu$, provided the regularity conditions hold,
+\[ 
+  \V_{\mu}[T_n] \ge   \frac{\partial }{\partial \mu} (\mu) \frac{1}{I_n(\mu)}  \frac{\partial }{\partial \mu} (\mu) 
+  = \frac{\sigma^2}{n}
+.\]
+The MLE for $\mu$ in this setting is the sample average. It is obviously unbiased and the variance
+is:
+\[ 
+  \V_{\mu}[\overline{X}] = \frac{1}{n^2 } \sum_{i=1}^{n} \V[X_i] = \frac{\sigma^2}{n} 
+.\]
+Consequntly, the MLE achieves the Cramér-Rao lower bound. The sample mean is therefore an efficient
+unbiased estimator of $\mu$.
+
+
+
+
+
+
+
+
+
+

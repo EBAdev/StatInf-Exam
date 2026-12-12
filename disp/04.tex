@@ -172,3 +172,45 @@ t(x)^a:=\prod_{i=1}^k t_i(x)^{a_i},
 {\partial\xi_1^{a_1}\cdots\partial\xi_k^{a_k}}.
 \]
 
+\section{Example}
+Let $X \sim  \mathrm{Exp}(\lambda)$, $\lambda > 0$, with $m$ the Lebesgue measure we have
+\[ 
+\frac{\d \P_{\lambda}}{\d m} (x) = \lambda \ee^{-\lambda x}, \quad 
+x \in [0,\infty ) = \mathcal{X}
+.\]
+It is easily seen that, $a(\lambda) = \lambda, \phi(\lambda)  = - \lambda$, $t(x) = x$, $\xi \in
+\Lambda = (-\infty , 0) = \Lambda_0$. Indeed,
+\[ 
+c(\xi ) = \int_{0}^{\infty } \ee^{\xi x}m(\text{d}x) =-\xi^{-1}\implies \Lambda = \{ \xi \in \R \mid  c(\xi) <
+\infty \} = (-\infty ,0) 
+.\]
+Since the model is regular and identifiable, $\phi$ is a bijection and $\xi = \phi(\lambda) =
+-\lambda$. Thus,
+\[ 
+\frac{\d\P_\xi}{\d m} (x) - \xi \ee^{\xi x} = \lambda \ee^{\lambda x} \frac{\d \P_{\lambda}}{\d m}
+(x) 
+.\]
+For $n \in \N$, we have: 
+\[ 
+\frac{\d^{n}}{\d \xi^{n}} c(\xi) = -(-1)^{n}n! \xi^{-n-1}
+.\]
+Consequently, by the shown theorem:
+\[ 
+  \E_{\lambda}[X^{n}] = \E_{\lambda}[X^{n}]
+  = \frac{-(-1)^{n} n! \xi^{-n-1}}{-\xi^{-1}} = \xi (-1)^{n}n! \xi^{-n-1} 
+  = \frac{n!}{(-\xi)^{n}}  = \frac{n!}{\lambda^{n}} 
+.\]
+
+
+
+
+
+
+
+
+
+
+
+
+
+

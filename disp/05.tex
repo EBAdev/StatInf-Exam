@@ -283,3 +283,74 @@ with canonical parameter $\xi \in \Lambda \subseteq  \R^{k}$ and canonical stati
   can maximize $\ell$. Hence a maximizer cannot exist unless
   $t\in\operatorname{int}C_T$.
 \end{proof}
+\section{Example}
+Let $X_i \sim  N(\mu, \sigma^2 )$, for $i=1,\ldots ,n$. Then:
+\[ 
+\frac{\d \P_{\theta}^{n}}{\d m} (x) 
+= (2\pi\sigma^2 )^{-\frac{n}{2} } \ee^{-\frac{1}{2\sigma^2 } \sum_{i=1}^{n} (x_i  - \mu)^2 }
+=(2\pi\sigma^2 )^{-\frac{n}{2} } 
+\ee^{\frac{\mu^2 }{2\sigma^2 }}
+\ee^{-\frac{\sum_{i=1}^{n} x_i^2 }{2\sigma^2 } + \frac{\mu\sum_{i=1}^{n} x_i}{\sigma^2}} 
+.\]
+Showing that $a(\mu, \sigma^2 ) = (2\pi\sigma^2 )^{-\frac{n}{2} } \ee^{\frac{\mu^2 }{2\sigma^2 }} $,
+$\phi(\mu, \sigma^2 ) = (\frac{\mu}{\sigma^2 }, -\frac{1}{2\sigma^2} )^{\top } $ and $t(x) =
+(\sum_{i=1}^{n} x_i, \sum_{i=1}^{n} x_i^2 )$. 
+
+In particular,
+\[ 
+\Lambda_0 = \{ \phi(\mu,\sigma^2 ) \mid  (\mu, \sigma^2 ) \in \R\times \R_{+}\} 
+= \R \times \R_{-}
+.\]
+We have,
+\[ 
+c(\xi_1,\xi_2 ) = 
+\int_{\R^2 } \ee^{\xi_1 \sum_{i=1}^{n} x_i + \xi_2 \sum_{i=1}^{n} x_i^2 } \mu(\text{d}x) 
+.\]
+Which is finite when $(\xi_1,\xi_2) \in \R\times \R_{-}$ showing that $\Lambda = \Lambda_0$ open. In
+particular, the exponential family is regular, as it is also minimal.
+
+For $n=1$ the support of $T = t(X)$ is:
+\[ 
+\mathrm{Supp}(T) = \{ (x,y) \mid  x = y^2  \} \implies  C_t = \{ (x,y) \mid  x \ge y^2  \}
+.\]
+Since every point $(x,x^2)$ will be on the boundary of $C_t$ the maximum likelihood estimator of
+$(\mu, \sigma^2 )$ doest not exist when we have only one observation.
+
+When $n \ge 2$, we can average out values and the support of $T$ becomes:
+\[ 
+\mathrm{Supp}(T) = \{ (x,y) \mid  y\ge 0 \} = C_t
+.\]
+Consequently, the MLE exists with probability one. Since,
+\[ 
+\frac{1}{n} \sum_{i=1}^{n} (x_i, x_i^2 ) 0 \frac{1}{n} (x_1, x_1^2 ) + \ldots + \frac{1}{n}
+(x_n,x_n)^2  \in \mathrm{int} C_t
+,\]
+if only two observations are different, which is an almost sure event, and because $x \mapsto x^2 $
+is strictly convex.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

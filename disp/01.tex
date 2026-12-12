@@ -5,9 +5,7 @@
 \includegraphics[width=\textwidth]{figures/Consistency-1.pdf}
 \includegraphics[width=\textwidth]{figures/Consistency-2.pdf}
 \end{figure}
-\noindent\textbf{Comments:}
 
-\textcolor{gray}{$\what{\theta}_n$ denotes a root of the estimating equation $\Psi_n (\theta) = 0$.}
 \global\def\lastproofcolor{theorembordercolor} % needed since no theorem is used here
 \begin{proof}[of Theorem 2.5]
 
@@ -15,9 +13,11 @@
    \item []
   \item[Continuity of  $\Psi (\cdot, \theta_0).$] 
   \end{description}
-  By the \textbf{(3)}, \textbf{(4)} and dominated convergence:
+  Let $\theta_n \xrightarrow[n \to \infty ]{} \theta$ in $\Theta$, then, by \textbf{(3)},
+  \textbf{(4)} and dominated convergence:
   \[ 
-    \E\left[\sup_{\theta \in \Theta} \| \Psi(z;\theta)\| \right] \le \E[G(Z)] < \infty 
+    \lim_{n \to \infty} \Psi(\theta_n;\theta_0) = \lim_{n \to \infty} \E[\psi(Z;\theta_n)] 
+    = \E[\lim_{n \to \infty} \psi(Z;\theta_n)] = \E[\psi(Z;\theta)] = \Psi(\theta;\theta_0)
   ,\]
   thus $\theta \mapsto \Psi(\theta;\theta_0)$ is continuous (on $\Theta$).
   \begin{description}
@@ -45,16 +45,10 @@
  \item Assume $K_\epsilon$ is nonempty.
 
    Then $K_\epsilon$ is compact, as it is the intersection of the compact $\Theta$ with a closed
-   set. By continuity of $\Psi(\cdot ;\theta_0)$ there exists $\theta' \in K_{\epsilon}$ such that
-   $c_\epsilon = \inf_{\theta \in K_\epsilon} \| \Psi(\theta';\theta_0) \|$. 
-
-   Since $\theta' \in K_\epsilon$ then $\theta' \neq \theta_0$, and the identification in
-   \textbf{(5)} implies $\Psi(\theta';\theta_0) \neq 0$. Thus,
-   \[
-     c_\epsilon = \| \Psi(\theta';\theta_0) \|> 0
-     .
-   \]
-   If $\| \what{\theta}_n -\theta_0 \| \ge \epsilon$, then $\what{\theta}_n \in K_\epsilon$, and 
+   set. Since $\Psi(\cdot ;\theta_0)$ is continuous, the infimum is attained, and we define $c_\epsilon = \inf_{\theta \in K_\epsilon} \| \Psi(\theta;\theta_0) \|
+  $.  Identifiability \textbf{(5)} gives $0 < c_\epsilon $.
+   If $\| \what{\theta}_n -\theta_0 \| \ge \epsilon$, then $\what{\theta}_n \in K_\epsilon$, and the
+   triangle inequality gives:
    \begin{equation} 
    0 < c_\epsilon < \| \Psi(\what{\theta}_n;\theta_0) \| \le  \| \Psi_n(\what{\theta}_n) \|+
    \Delta_n
@@ -86,13 +80,16 @@ and consider $\epsilon > 0$.
 
 \item Assume $K_\epsilon$ is nonempty.
 
-  Then, since $\| \Psi_n(\what{\theta}_n)(\omega) \| + \Delta_n(\omega) \to 0$,
+  Then, by \Cref{eq:disp1-ee-pos}  
   \[ 
-  \| \what{\theta}_n(\omega) - \theta_0 \| \ge \epsilon 
-  ,\]
-  holds for only finitely many $n$ by \Cref{eq:disp1-ee-pos}. Indeed, when $n$ is sufficiently large
-  we get $\| \Psi(\what{\theta}_n; \theta) \| \le c_\epsilon = \inf_{\theta \in K_\epsilon} \|
-  \Psi(\what{\theta}_n; \theta)   \| $ implying that $\what{\theta}_n \not\in K_\epsilon$.
+    \what{\theta}_n (\omega) \in K_\epsilon \quad  
+    \implies \quad 
+    0 < c_\epsilon \le \| \Psi_n(\what{\theta}_n)(\omega) \| + \Delta_n(\omega) \xrightarrow[n \to
+    \infty ]{} 0
+  .\]
+  Thus, we may find $N \in \N$ such that for all $n \ge N$ $\| \Psi(\what{\theta}_n (\omega);
+  \theta_0)(\omega)\|<
+  c_{\epsilon}$. Then $\what{\theta}_n(\omega)\not\in K_{\epsilon}$
 \end{itemize}
 In either case $\| \what{\theta}_n(\omega) -\theta_0 \|\le \epsilon$ for $n$ large enough. Since
 $\epsilon$ was arbitrary, $\what{\theta}_n(\omega) \to \theta_0$ for all $\omega\in \Omega_1$,
@@ -101,7 +98,8 @@ showing strong consistency.
 \begin{description}
 \item[Exact Minimizers] 
 \end{description}
-Assume $\what{\theta}_n$ is a measurable exact minimizer of $Q_n$ over $\Theta$. Then
+Assume $\what{\theta}_n$ is a measurable exact minimizer of $Q_n$ over $\Theta$. Then, since
+$\theta_0 \in \Theta$:
 \[ 
   \| \Psi_n (\what{\theta}_n)\| = Q_n(\what{\theta}_n) = \inf_{\theta \in \Theta} \| \Psi_n(\theta)
   \| \le  \| \Psi_n(\theta_0) \| = Q_n (\theta_0)
